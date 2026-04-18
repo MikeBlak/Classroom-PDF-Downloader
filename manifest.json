@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Classroom PDF Direct Downloader",
+  "version": "1.2",
+  "description": "Adds a direct download button next to Google Drive PDF links in Google Classroom.",
+  "permissions": [
+    "downloads"
+  ],
+  "host_permissions": [
+    "*://classroom.google.com/*"
+  ],
+  "optional_host_permissions": [
+    "*://drive.google.com/*",
+    "*://*.googleusercontent.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["*://classroom.google.com/*"],
+      "js": ["content.js"]
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  }
+}
